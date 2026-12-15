@@ -1,0 +1,439 @@
+/* Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7f6;
+}
+
+/* Tipografia com Sombra no Texto (text-shadow) e Opacidade (rgba) */
+h1, h2, h3 {
+    color: rgba(26, 26, 26, 0.94);
+    margin-bottom: 1rem;
+    text-shadow: 1px 2px 4px rgba(0, 123, 255, 0.16);
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 85px 20px;
+}
+
+.section-title {
+    font-size: 2.1rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 6px rgba(0, 123, 255, 0.18);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: rgba(85, 85, 85, 0.85);
+    max-width: 680px;
+    margin: 0 auto 2.5rem;
+    font-size: 1.05rem;
+}
+
+.section-alt {
+    background-color: rgba(233, 239, 245, 0.55);
+    box-shadow: inset 0 0 35px rgba(0, 123, 255, 0.06);
+}
+
+/* Header & Navegação com Opacidade RGBA e Menu Dropdown */
+header {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 123, 255, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #007bff;
+    text-shadow: 1px 1px 3px rgba(0, 123, 255, 0.25);
+}
+
+.logo span {
+    color: #222;
+}
+
+nav ul.menu {
+    display: flex;
+    align-items: center;
+}
+
+nav ul.menu li {
+    margin-left: 22px;
+    position: relative;
+}
+
+nav ul.menu > li > a {
+    font-weight: 500;
+    padding: 6px 4px;
+}
+
+nav ul.menu li a:hover {
+    color: #007bff;
+}
+
+/* Submenu Dropdown escondido inicialmente */
+nav li ul {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.98);
+    display: none;
+    border-radius: 8px;
+    padding: 8px 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+    border: 1px solid rgba(0, 123, 255, 0.15);
+    z-index: 1001;
+}
+
+/* Apresentando o submenu no :hover */
+nav li:hover ul {
+    display: block;
+}
+
+/* Formatando os itens do submenu na vertical */
+nav li ul li {
+    display: block;
+    width: 225px;
+    margin-left: 0;
+}
+
+nav li ul li a {
+    display: block;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+nav li ul li:last-child a {
+    border-bottom: none;
+}
+
+nav li ul li a:hover {
+    background-color: rgba(0, 123, 255, 0.08);
+}
+
+/* Hero / Home */
+.hero-section {
+    padding-top: 70px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(230, 242, 255, 0.75) 100%);
+    box-shadow: inset 0 -10px 25px rgba(0, 123, 255, 0.05);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(0, 123, 255, 0.12);
+    color: #0056b3;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+.hero-text h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+    text-shadow: 2px 3px 6px rgba(0, 123, 255, 0.2);
+}
+
+.hero-text p {
+    font-size: 1.08rem;
+    color: rgba(51, 51, 51, 0.88);
+    margin-bottom: 1.8rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Imagem Principal com Opacidade, Filtros CSS e Sombra */
+.hero-img {
+    width: 100%;
+    border-radius: 14px;
+    opacity: 0.85;
+    filter: contrast(105%) saturate(110%) drop-shadow(10px 14px 18px rgba(0, 0, 0, 0.22));
+    box-shadow: 12px 12px 24px rgba(0, 0, 0, 0.15), -6px -6px 16px rgba(255, 255, 255, 0.9);
+    transition: opacity 400ms ease, filter 400ms ease, transform 400ms ease;
+}
+
+.hero-img:hover {
+    opacity: 1;
+    filter: contrast(110%) saturate(125%) brightness(103%) drop-shadow(14px 18px 22px rgba(0, 123, 255, 0.28));
+    transform: scale(1.02);
+}
+
+/* Grids e Cards com Múltiplas Sombras e Sombra Interna (inset) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 26px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07), inset 0 0 14px rgba(0, 123, 255, 0.05);
+    border: 1px solid rgba(0, 123, 255, 0.1);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 10px 14px 28px rgba(0, 123, 255, 0.14), -4px -4px 12px rgba(255, 255, 255, 0.9), inset 0 0 18px rgba(0, 123, 255, 0.08);
+}
+
+.lista-destaque li {
+    margin-bottom: 10px;
+    padding-left: 12px;
+    border-left: 3px solid #007bff;
+    font-size: 0.95rem;
+}
+
+/* Projetos: Imagens com Opacidade Animada e Filtros CSS */
+.project-thumb {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    opacity: 0.65;
+    filter: grayscale(35%) contrast(105%);
+    box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.14);
+    transition: opacity 400ms ease, filter 400ms ease, transform 400ms ease;
+}
+
+.project-card:hover .project-thumb {
+    opacity: 1;
+    filter: grayscale(0%) saturate(120%) brightness(104%);
+    transform: scale(1.02);
+}
+
+.project-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #007bff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.project-specs dt {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: #1a1a1a;
+    margin-top: 10px;
+}
+
+.project-specs dd {
+    font-size: 0.9rem;
+    color: #555;
+    margin-left: 0;
+}
+
+/* Botões */
+.btn {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 22px;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.25);
+}
+
+.btn:hover {
+    background-color: #0056b3;
+    box-shadow: 0 6px 16px rgba(0, 123, 255, 0.38);
+}
+
+.btn-outline {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #007bff;
+    border: 1.5px solid #007bff;
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+/* Habilidades */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+}
+
+.skills-grid h3 {
+    border-left: 4px solid #007bff;
+    padding-left: 10px;
+    font-size: 1.2rem;
+}
+
+.skills-grid ul li {
+    background: rgba(233, 236, 239, 0.85);
+    margin: 8px 0;
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-size: 0.92rem;
+}
+
+/* Opcional Futuro (Sitemap) */
+.future-box {
+    margin-top: 35px;
+    padding: 22px;
+    border-radius: 10px;
+    border: 2px dashed rgba(0, 123, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    box-shadow: inset 0 0 15px rgba(0, 123, 255, 0.06);
+}
+
+.future-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0056b3;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 12px;
+}
+
+.future-items {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.future-pill {
+    background: #fff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #444;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Contato */
+.contact-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.15));
+}
+
+/* Footer com Sombra Interna (inset) */
+footer {
+    background-color: #1a1a1a;
+    color: rgba(255, 255, 255, 0.92);
+    text-align: center;
+    padding: 45px 20px;
+    box-shadow: inset 0 0 35px rgba(0, 123, 255, 0.25);
+}
+
+.footer-sub {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 4px;
+}
+
+footer .links {
+    margin-top: 20px;
+}
+
+footer .links a {
+    margin: 0 12px;
+    color: #4da3ff;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+footer .links a:hover {
+    color: #fff;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+    }
+    
+    nav ul.menu {
+        margin-top: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav ul.menu li {
+        margin: 4px 10px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+}

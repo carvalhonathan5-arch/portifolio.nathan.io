@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Nathan TechLab — Eletrônica e Tecnologia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home" class="logo">Nathan<span>TechLab</span></a>
+            <ul class="menu">
+                <li><a href="#home">Home</a></li>
+                <li>
+                    <a href="#sobre">Sobre ▾</a>
+                    <ul>
+                        <li><a href="#apresentacao">Apresentação Pessoal</a></li>
+                        <li><a href="#trajetoria">Trajetória (Técnico + IFTM)</a></li>
+                        <li><a href="#objetivos">Objetivos Profissionais</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#projetos">Projetos ▾</a>
+                    <ul>
+                        <li><a href="#projeto-1">Projeto 1: Monitoramento IoT</a></li>
+                        <li><a href="#projeto-2">Projeto 2: RastreRoot App</a></li>
+                        <li><a href="#projeto-3">Projeto 3: Diagnóstico &amp; Automação</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#habilidades">Habilidades ▾</a>
+                    <ul>
+                        <li><a href="#hab-programacao">Linguagens de Programação</a></li>
+                        <li><a href="#hab-ferramentas">Ferramentas</a></li>
+                        <li><a href="#hab-eletronica">Eletrônica</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#contato">Contato ▾</a>
+                    <ul>
+                        <li><a href="#contato-email">Email</a></li>
+                        <li><a href="#contato-linkedin">LinkedIn</a></li>
+                        <li><a href="#contato-github">GitHub</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SEÇÃO HOME -->
+        <section id="home" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="badge">Portfólio Digital • Eletrônica &amp; Tecnologia</span>
+                    <h1>Nathan Victor Corrêa de Carvalho</h1>
+                    <p>Técnico em Eletroeletrônica (SENAI) e graduando em Análise e Desenvolvimento de Sistemas (IFTM). Unindo hardware embarcado, infraestrutura de redes e desenvolvimento de software para criar soluções práticas e escaláveis.</p>
+                    <div class="hero-actions">
+                        <a href="#projetos" class="btn">Explorar Projetos</a>
+                        <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=900" alt="Bancada de Eletrônica e Desenvolvimento" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE -->
+        <section id="sobre" class="container">
+            <h2 class="section-title">Sobre Mim</h2>
+            <p class="section-subtitle">Formação técnica e acadêmica voltada para inovação em sistemas embarcados, redes e desenvolvimento web.</p>
+
+            <div class="grid">
+                <article class="card" id="apresentacao">
+                    <h3>Apresentação Pessoal</h3>
+                    <p>Profissional de TI e entusiasta de eletrônica aplicada, com atuação em suporte corporativo, administração de servidores, infraestrutura de redes MikroTik e prototipagem de sistemas IoT.</p>
+                </article>
+
+                <article class="card" id="trajetoria">
+                    <h3>Trajetória (Técnico + IFTM)</h3>
+                    <ul class="lista-destaque">
+                        <li><strong>IFTM — Uberaba Parque Tecnológico:</strong> Graduação em Análise e Desenvolvimento de Sistemas (ADS).</li>
+                        <li><strong>SENAI Uberaba:</strong> Formação Técnica em Eletroeletrônica (concluída em 2026).</li>
+                        <li><strong>Experiência Profissional:</strong> Auxiliar de TI na Geset Gestão de Tecnologia, Técnico de Campo na DuBrasil Soluções e Instrutor de Informática na BitMais.</li>
+                    </ul>
+                </article>
+
+                <article class="card" id="objetivos">
+                    <h3>Objetivos Profissionais</h3>
+                    <p>Atuar em projetos que integrem desenvolvimento de software, arquitetura de redes, data centers e automação eletrônica, construindo uma vitrine sólida de soluções para recrutadores e empresas de tecnologia.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PROJETOS -->
+        <section id="projetos" class="section-alt">
+            <div class="container">
+                <h2 class="section-title">Lista de Projetos</h2>
+                <p class="section-subtitle">Trabalhos desenvolvidos unindo hardware, sensores, conectividade e aplicações digitais.</p>
+
+                <div class="grid">
+                    <!-- Projeto 1 -->
+                    <article class="card project-card" id="projeto-1">
+                        <img src="https://images.unsplash.com/photo-1553406830-ef2513450d76?q=80&w=700" alt="Sistema IoT com ESP32" class="project-thumb">
+                        <span class="project-tag">Projeto 1 • Eletrônica &amp; IoT</span>
+                        <h3>Sistema Urbano de Monitoramento de Enchentes</h3>
+                        <dl class="project-specs">
+                            <dt>Descrição:</dt>
+                            <dd>Estação telemétrica para detecção de nível de água e acionamento automático de barreiras de trânsito.</dd>
+                            <dt>Tecnologias:</dt>
+                            <dd>ESP32, sensores capacitivos XKC-Y25, servo motores, Adafruit IO e API do Telegram.</dd>
+                            <dt>Funcionamento:</dt>
+                            <dd>Sensores monitoram pontos críticos em tempo real, enviam dados via MQTT/Wi-Fi e disparam alertas automáticos e bloqueios preventivos.</dd>
+                            <dt>Desafios &amp; Aplicações:</dt>
+                            <dd>Calibração contra falsos positivos em ambiente externo; aplicável em drenagem urbana e prevenção de alagamentos.</dd>
+                        </dl>
+                    </article>
+
+                    <!-- Projeto 2 -->
+                    <article class="card project-card" id="projeto-2">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=700" alt="Aplicativo RastreRoot" class="project-thumb">
+                        <span class="project-tag">Projeto 2 • Mobile &amp; Dados</span>
+                        <h3>RastreRoot — Monitoramento Agrícola</h3>
+                        <dl class="project-specs">
+                            <dt>Descrição:</dt>
+                            <dd>Aplicativo móvel desenvolvido para o NASA Space Apps Challenge focado em análise geoespacial agrícola.</dd>
+                            <dt>Tecnologias:</dt>
+                            <dd>React Native, Expo Go, JavaScript, mapeamento de polígonos e NASA POWER API.</dd>
+                            <dt>Funcionamento:</dt>
+                            <dd>Permite delimitar áreas de cultivo no mapa, consultar dados climáticos históricos e alternar interface bilíngue.</dd>
+                            <dt>Desafios &amp; Aplicações:</dt>
+                            <dd>Sincronização de coordenadas geográficas e compilação otimizada para Android; voltado à agricultura de precisão.</dd>
+                        </dl>
+                    </article>
+
+                    <!-- Projeto 3 -->
+                    <article class="card project-card" id="projeto-3">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=700" alt="Automação e Diagnóstico TI" class="project-thumb">
+                        <span class="project-tag">Projeto 3 • Software &amp; Infraestrutura</span>
+                        <h3>Suíte de Diagnóstico &amp; Manutenção Preventiva</h3>
+                        <dl class="project-specs">
+                            <dt>Descrição:</dt>
+                            <dd>Ferramentas corporativas para inventário de hardware Windows e geração de relatórios executivos em PDF.</dd>
+                            <dt>Tecnologias:</dt>
+                            <dd>Python (CustomTkinter), PowerShell/CMD, HTML5, CSS3 e JavaScript.</dd>
+                            <dt>Funcionamento:</dt>
+                            <dd>Coleta especificações de memória RAM e status de sistemas automaticamente e exporta checklists técnicos formatados.</dd>
+                            <dt>Desafios &amp; Aplicações:</dt>
+                            <dd>Padronização de auditorias em parques de máquinas corporativos e agilidade no suporte técnico de TI.</dd>
+                        </dl>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO HABILIDADES -->
+        <section id="habilidades" class="container">
+            <h2 class="section-title">Habilidades Técnicas</h2>
+            <p class="section-subtitle">Competências distribuídas entre desenvolvimento de software, ferramentas de engenharia e eletrônica.</p>
+
+            <div class="skills-grid">
+                <div class="card" id="hab-programacao">
+                    <h3>Linguagens de Programação</h3>
+                    <ul>
+                        <li>HTML5 &amp; CSS3 (Responsividade, Filtros, Sombras e Opacidade)</li>
+                        <li>JavaScript / React Native (Expo Go)</li>
+                        <li>Python (CustomTkinter &amp; Automação)</li>
+                        <li>C / C++ (Sistemas Embarcados e Win32/Raylib)</li>
+                        <li>PowerShell &amp; Batch Scripting</li>
+                    </ul>
+                </div>
+
+                <div class="card" id="hab-ferramentas">
+                    <h3>Ferramentas &amp; Infraestrutura</h3>
+                    <ul>
+                        <li>Git, GitHub &amp; VS Code</li>
+                        <li>Redes MikroTik, Servidores &amp; VPN (ZeroTier / Tailscale)</li>
+                        <li>AutoCAD, Figma &amp; CorelDRAW</li>
+                        <li>Altium 365 &amp; CADe_SIMU (Diagramas e Ladder)</li>
+                        <li>Linux &amp; Virtualização</li>
+                    </ul>
+                </div>
+
+                <div class="card" id="hab-eletronica">
+                    <h3>Eletrônica &amp; Hardware</h3>
+                    <ul>
+                        <li>Microcontroladores ESP32 e Arduino</li>
+                        <li>Sensores Industriais, Relés e Servo Motores</li>
+                        <li>Protocolos IoT (MQTT, I2C, Serial)</li>
+                        <li>Diagnóstico e Reparo de Fontes e Circuitos</li>
+                        <li>Prototipagem PCB e Soldagem</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Opcional Futuro previsto no Sitemap -->
+            <div class="future-box">
+                <span class="future-label">Roadmap • Em Desenvolvimento (Opcional Futuro)</span>
+                <div class="future-items">
+                    <div class="future-pill">📝 Blog / Artigos Técnicos</div>
+                    <div class="future-pill">🔐 Área de Login / Painel Admin</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO CONTATO -->
+        <section id="contato" class="section-alt">
+            <div class="container">
+                <h2 class="section-title">Contato &amp; Conexões</h2>
+                <p class="section-subtitle">Disponível para oportunidades na área de tecnologia, desenvolvimento e infraestrutura.</p>
+
+                <div class="grid contact-grid">
+                    <a href="mailto:nathan.carvalho@techlab.dev" class="card contact-card" id="contato-email">
+                        <span class="contact-icon">✉️</span>
+                        <h3>Email</h3>
+                        <p>nathan.carvalho@techlab.dev</p>
+                        <span class="btn">Enviar Mensagem</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="card contact-card" id="contato-linkedin">
+                        <span class="contact-icon">💼</span>
+                        <h3>LinkedIn</h3>
+                        <p>/in/nathan-victor-carvalho</p>
+                        <span class="btn">Conectar Perfil</span>
+                    </a>
+
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="card contact-card" id="contato-github">
+                        <span class="contact-icon">💻</span>
+                        <h3>GitHub</h3>
+                        <p>github.com/nathantechlab</p>
+                        <span class="btn">Ver Repositórios</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p><strong>Nathan TechLab</strong> — Portfólio de Eletrônica e Tecnologia</p>
+            <p class="footer-sub">Desenvolvido por Nathan Victor Corrêa de Carvalho • Uberaba - MG</p>
+            <div class="links">
+                <a href="#home">Home</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#habilidades">Habilidades</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
