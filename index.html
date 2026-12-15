@@ -13,36 +13,43 @@
 
     <header>
         <nav>
-            <a href="#home" class="logo">Nathan<span>TechLab</span></a>
-            <ul class="menu">
+            <div class="nav-top">
+                <a href="#home" class="logo">Nathan<span>TechLab</span></a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <ul class="menu" id="navMenu">
                 <li><a href="#home">Home</a></li>
-                <li>
-                    <a href="#sobre">Sobre ▾</a>
-                    <ul>
+                <li class="has-dropdown">
+                    <a href="#sobre" class="dropdown-toggle">Sobre ▾</a>
+                    <ul class="submenu">
                         <li><a href="#apresentacao">Apresentação Pessoal</a></li>
                         <li><a href="#trajetoria">Trajetória (Técnico + IFTM)</a></li>
                         <li><a href="#objetivos">Objetivos Profissionais</a></li>
                     </ul>
                 </li>
-                <li>
-                    <a href="#projetos">Projetos ▾</a>
-                    <ul>
+                <li class="has-dropdown">
+                    <a href="#projetos" class="dropdown-toggle">Projetos ▾</a>
+                    <ul class="submenu">
                         <li><a href="#projeto-1">Projeto 1: Monitoramento IoT</a></li>
                         <li><a href="#projeto-2">Projeto 2: RastreRoot App</a></li>
                         <li><a href="#projeto-3">Projeto 3: Diagnóstico &amp; Automação</a></li>
                     </ul>
                 </li>
-                <li>
-                    <a href="#habilidades">Habilidades ▾</a>
-                    <ul>
+                <li class="has-dropdown">
+                    <a href="#habilidades" class="dropdown-toggle">Habilidades ▾</a>
+                    <ul class="submenu">
                         <li><a href="#hab-programacao">Linguagens de Programação</a></li>
                         <li><a href="#hab-ferramentas">Ferramentas</a></li>
                         <li><a href="#hab-eletronica">Eletrônica</a></li>
                     </ul>
                 </li>
-                <li>
-                    <a href="#contato">Contato ▾</a>
-                    <ul>
+                <li class="has-dropdown">
+                    <a href="#contato" class="dropdown-toggle">Contato ▾</a>
+                    <ul class="submenu">
                         <li><a href="#contato-email">Email</a></li>
                         <li><a href="#contato-linkedin">LinkedIn</a></li>
                         <li><a href="#contato-github">GitHub</a></li>
@@ -254,6 +261,54 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const dropdownLinks = document.querySelectorAll('.has-dropdown > .dropdown-toggle');
+
+        // Abre/fecha o menu principal no celular
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navMenu.classList.toggle('open');
+            menuToggle.classList.toggle('active', isOpen);
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // No celular, primeiro toque abre o submenu dropdown; segundo toque navega
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 820) {
+                    const parent = link.parentElement;
+                    const alreadyOpen = parent.classList.contains('submenu-open');
+                    if (!alreadyOpen) {
+                        e.preventDefault();
+                        document.querySelectorAll('.has-dropdown.submenu-open').forEach(item => {
+                            if (item !== parent) item.classList.remove('submenu-open');
+                        });
+                        parent.classList.add('submenu-open');
+                    } else {
+                        navMenu.classList.remove('open');
+                        menuToggle.classList.remove('active');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+        });
+
+        // Fecha o menu móvel ao clicar em qualquer link final
+        document.querySelectorAll('#navMenu a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 820) {
+                    navMenu.classList.remove('open');
+                    menuToggle.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    document.querySelectorAll('.has-dropdown.submenu-open').forEach(item => {
+                        item.classList.remove('submenu-open');
+                    });
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>

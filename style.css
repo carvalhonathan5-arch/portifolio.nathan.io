@@ -6,11 +6,21 @@
     scroll-behavior: smooth;
 }
 
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.6;
     color: #333;
     background-color: #f4f7f6;
+}
+
+/* Ajuste de âncora para não ficar escondida atrás do header fixo */
+section, article[id], div[id] {
+    scroll-margin-top: 76px;
 }
 
 /* Tipografia com Sombra no Texto (text-shadow) e Opacidade (rgba) */
@@ -58,7 +68,7 @@ a {
 
 /* Header & Navegação com Opacidade RGBA e Menu Dropdown */
 header {
-    background-color: rgba(255, 255, 255, 0.88);
+    background-color: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
@@ -75,7 +85,13 @@ nav {
     align-items: center;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 1rem 20px;
+    padding: 0.9rem 20px;
+}
+
+.nav-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
@@ -89,12 +105,48 @@ nav {
     color: #222;
 }
 
+/* Botão Hambúrguer (oculto no desktop) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    background: rgba(0, 123, 255, 0.08);
+    border: 1px solid rgba(0, 123, 255, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    background-color: #007bff;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+}
+
 nav ul.menu {
     display: flex;
     align-items: center;
 }
 
-nav ul.menu li {
+nav ul.menu > li {
     margin-left: 22px;
     position: relative;
 }
@@ -102,16 +154,17 @@ nav ul.menu li {
 nav ul.menu > li > a {
     font-weight: 500;
     padding: 6px 4px;
+    display: inline-block;
 }
 
 nav ul.menu li a:hover {
     color: #007bff;
 }
 
-/* Submenu Dropdown escondido inicialmente */
-nav li ul {
+/* Submenu Dropdown escondido inicialmente (Desktop) */
+nav li ul.submenu {
     position: absolute;
-    top: 30px;
+    top: 32px;
     left: 0;
     background-color: rgba(255, 255, 255, 0.98);
     display: none;
@@ -122,30 +175,32 @@ nav li ul {
     z-index: 1001;
 }
 
-/* Apresentando o submenu no :hover */
-nav li:hover ul {
-    display: block;
+/* Apresentando o submenu no :hover (Desktop) */
+@media (min-width: 821px) {
+    nav li:hover ul.submenu {
+        display: block;
+    }
 }
 
 /* Formatando os itens do submenu na vertical */
-nav li ul li {
+nav li ul.submenu li {
     display: block;
     width: 225px;
     margin-left: 0;
 }
 
-nav li ul li a {
+nav li ul.submenu li a {
     display: block;
     padding: 10px 16px;
     font-size: 0.88rem;
     border-bottom: 1px solid rgba(0, 0, 0, 0.04);
 }
 
-nav li ul li:last-child a {
+nav li ul.submenu li:last-child a {
     border-bottom: none;
 }
 
-nav li ul li a:hover {
+nav li ul.submenu li a:hover {
     background-color: rgba(0, 123, 255, 0.08);
 }
 
@@ -212,7 +267,7 @@ nav li ul li a:hover {
 /* Grids e Cards com Múltiplas Sombras e Sombra Interna (inset) */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 24px;
 }
 
@@ -283,12 +338,13 @@ nav li ul li a:hover {
 .btn {
     display: inline-block;
     margin-top: 14px;
-    padding: 10px 22px;
+    padding: 12px 22px;
     background-color: #007bff;
     color: #fff;
-    border-radius: 6px;
-    font-size: 0.92rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
     font-weight: 500;
+    text-align: center;
     box-shadow: 0 4px 12px rgba(0, 123, 255, 0.25);
 }
 
@@ -312,7 +368,7 @@ nav li ul li a:hover {
 /* Habilidades */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 24px;
 }
 
@@ -376,6 +432,10 @@ nav li ul li a:hover {
     align-items: center;
 }
 
+.contact-card p {
+    word-break: break-word;
+}
+
 .contact-icon {
     font-size: 2rem;
     margin-bottom: 10px;
@@ -399,10 +459,13 @@ footer {
 
 footer .links {
     margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
 }
 
 footer .links a {
-    margin: 0 12px;
     color: #4da3ff;
     font-weight: 600;
     font-size: 0.92rem;
@@ -412,28 +475,169 @@ footer .links a:hover {
     color: #fff;
 }
 
-/* Responsividade */
-@media (max-width: 768px) {
+/* =========================================================
+   RESPONSIVIDADE (TABLETS E CELULARES)
+   ========================================================= */
+@media (max-width: 820px) {
     nav {
         flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 16px;
     }
-    
+
+    .nav-top {
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
     nav ul.menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
         margin-top: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
+        padding-top: 8px;
+        border-top: 1px solid rgba(0, 123, 255, 0.12);
+        max-height: 75vh;
+        overflow-y: auto;
     }
-    
-    nav ul.menu li {
-        margin: 4px 10px;
+
+    nav ul.menu.open {
+        display: flex;
+    }
+
+    nav ul.menu > li {
+        margin-left: 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    nav ul.menu > li:last-child {
+        border-bottom: none;
+    }
+
+    nav ul.menu > li > a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 8px;
+        font-size: 1rem;
+    }
+
+    /* Submenu Dropdown adaptado para toque no celular (acordeão) */
+    nav li ul.submenu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-left: 3px solid #007bff;
+        border-radius: 0;
+        background-color: rgba(0, 123, 255, 0.04);
+        margin: 0 0 8px 10px;
+        padding: 4px 0;
+    }
+
+    nav li.has-dropdown.submenu-open ul.submenu {
+        display: block;
+    }
+
+    nav li ul.submenu li {
+        width: 100%;
+    }
+
+    nav li ul.submenu li a {
+        padding: 10px 14px;
+        font-size: 0.92rem;
+    }
+
+    .hero-section {
+        padding-top: 64px;
     }
 
     .hero-grid {
         grid-template-columns: 1fr;
+        gap: 28px;
         text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 1.9rem;
+    }
+
+    .hero-text p {
+        font-size: 0.98rem;
     }
 
     .hero-actions {
         justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 60px 16px;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .section-title {
+        font-size: 1.65rem;
+    }
+
+    .section-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 1.8rem;
+    }
+
+    .hero-text h1 {
+        font-size: 1.65rem;
+    }
+
+    .badge {
+        font-size: 0.78rem;
+        padding: 5px 12px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card {
+        padding: 20px 18px;
+    }
+
+    /* Em telas de toque sem hover contínuo, imagens mantêm boa nitidez */
+    .project-thumb,
+    .hero-img {
+        opacity: 0.92;
+        filter: grayscale(10%) contrast(105%);
+    }
+
+    .future-items {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .future-pill {
+        width: 100%;
+    }
+
+    .contact-card .btn {
+        width: 100%;
     }
 }
